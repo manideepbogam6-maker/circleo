@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  .dark {
+    /* Midnight #101019 */
+    --background: 240 22% 8%;
+    --foreground: 245 30% 96%;
+
+    /* Elevated Midnight Card #171726 */
+    --card: 240 25% 12%;
+    --card-foreground: 245 30% 96%;
+
+    /* Popover #1B1B2C */
+    --popover: 240 24% 14%;
+    --popover-foreground: 245 30% 96%;
+
+    /* Primary Purple #7953F5 */
+    --primary: 254 89% 64%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary Background #202033 */
+    --secondary: 240 23% 16%;
+    --secondary-foreground: 245 25% 93%;
+
+    --muted: 240 20% 15%;
+    --muted-foreground: 242 15% 66%;
+
+    --accent: 252 34% 20%;
+    --accent-foreground: 253 100% 88%;
+
+    /* Lavender #B7A1FF */
+    --lavender: 253 100% 82%;
+    --lavender-muted: 252 32% 24%;
+
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 242 20% 21%;
+    --input: 242 20% 21%;
+    --ring: 254 89% 64%;
+
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(60% 45% at 12% -6%, rgba(121, 83, 245, 0.2), transparent 70%),
+      radial-gradient(48% 38% at 92% 8%, rgba(183, 161, 255, 0.12), transparent 70%);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+
+  ::selection {
+    background-color: rgba(121, 83, 245, 0.36);
+    color: #fff;
+  }
+}
+
+@layer utilities {
+  .surface-glass {
+    @apply border border-border/80 bg-card/80 backdrop-blur-md;
+  }
+
+  .surface-secondary {
+    @apply border border-border/80 bg-secondary/80;
+  }
+
+  .text-gradient-brand {
+    @apply bg-gradient-to-r from-[#7953F5] via-[#B7A1FF] to-[#7953F5] bg-clip-text text-transparent;
+  }
+
+  .bg-gradient-brand {
+    background-image: linear-gradient(135deg, #7953f5 0%, #9b7bff 60%, #b7a1ff 100%);
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.45);
+}
