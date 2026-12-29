@@ -1,6 +1,6 @@
 // CIRCLEO Service Worker — Static shell only.
 // Security: NEVER cache Supabase API, Auth, Realtime, or signed Storage responses.
-const CACHE_NAME = 'circleo-shell-v1';
+const CACHE_NAME = 'circleo-shell-v2';
 const APP_SHELL = ['/', '/manifest.webmanifest', '/icon.svg', '/icon-maskable.svg'];
 
 self.addEventListener('install', (event) => {

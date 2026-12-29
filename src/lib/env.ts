@@ -6,12 +6,15 @@ const envSchema = z.object({
   VITE_APP_NAME: z.string().default('CIRCLEO'),
 });
 
+const DEFAULT_SUPABASE_URL = 'https://tjdhzqgtescsakdqtjtt.supabase.co';
+const DEFAULT_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_i9xu6-jb_jzl7iOy1pvJfw_0MDoupuw';
+
 const rawEnv = {
-  VITE_SUPABASE_URL: import.meta.env.VITE_SUPABASE_URL || undefined,
+  VITE_SUPABASE_URL: import.meta.env.VITE_SUPABASE_URL || DEFAULT_SUPABASE_URL,
   VITE_SUPABASE_PUBLISHABLE_KEY:
     import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
     import.meta.env.VITE_SUPABASE_ANON_KEY ||
-    undefined,
+    DEFAULT_SUPABASE_PUBLISHABLE_KEY,
   VITE_APP_NAME: import.meta.env.VITE_APP_NAME || 'CIRCLEO',
 };
 
